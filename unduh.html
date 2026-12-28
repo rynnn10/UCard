@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unduh UCard</title>
+<style>body{font:16px/1.6 sans-serif;background:#1b1650;color:#fff;text-align:center;margin:0;padding:2em 1em}
+h1{color:#ffd166}a{display:block;max-width:340px;margin:12px auto;padding:14px;border-radius:14px;background:#2b2756;color:#fff;text-decoration:none;font-weight:bold}
+a.pilih{background:#2a9d55;font-size:19px;padding:18px;order:-1}small{color:#c9d2ff}#tombol{display:flex;flex-direction:column}</style>
+<body>
+<h1>Unduh UCard</h1>
+<p>Game kartu 3D, main bareng teman.</p>
+<div id="tombol">
+<a id="arm64" class="pilih" href="https://github.com/rynnn10/UCard/releases/latest/download/UCard-arm64.apk">Unduh UCard (HP baru, lebih kecil)</a>
+<a id="arm32" href="https://github.com/rynnn10/UCard/releases/latest/download/UCard-32bit.apk">HP lama 32-bit</a>
+<a href="https://github.com/rynnn10/UCard/releases/latest/download/UCard.apk">Tidak yakin? Versi untuk semua HP (lebih besar)</a>
+</div>
+<p><small>Kalau muncul "Aplikasi tidak terpasang", pakai versi untuk semua HP.</small></p>
+<script>
+// Sumber berkas ini ada di repo UCard-kode (halaman/unduh.html); salinannya tayang di rynnn10.github.io/UCard/unduh.html.
+// Chrome Android memberi tahu 32 atau 64 bit; browser lain tetap melihat pilihan bawaan (64 bit).
+navigator.userAgentData?.getHighEntropyValues(['architecture', 'bitness']).then(d => {
+  if (d.architecture === 'arm' && d.bitness === '32') {
+    document.getElementById('arm64').className = '';
+    document.getElementById('arm32').className = 'pilih';
+  }
+});
+</script>
+</body></html>
